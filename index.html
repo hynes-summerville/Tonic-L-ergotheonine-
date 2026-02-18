@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking – Superior Supplement Manufacturing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1a0b1f 0%, #2d1a32 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(200, 160, 210, 0.2);
+            border-radius: 36px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(200, 160, 210, 0.1) inset;
+            overflow: hidden;
+            padding: 28px;
+            color: #f5e6fa;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            border-bottom: 1px solid rgba(200, 160, 210, 0.3);
+            padding-bottom: 18px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+        }
+
+        .order-badge {
+            background: rgba(180, 130, 200, 0.15);
+            border: 1px solid rgba(200, 160, 210, 0.4);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #dcc4e8;
+            backdrop-filter: blur(4px);
+        }
+
+        .tracking-section {
+            background: rgba(30, 15, 35, 0.6);
+            border: 1px solid rgba(170, 120, 190, 0.3);
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 20px -8px rgba(0,0,0,0.4);
+        }
+
+        .tracking-number {
+            font-size: 18px;
+            font-weight: 600;
+            color: #eeddff;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tracking-number span {
+            color: #b388c3;
+            font-weight: 400;
+            font-size: 14px;
+            background: rgba(180, 130, 200, 0.15);
+            padding: 4px 10px;
+            border-radius: 30px;
+        }
+
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 30px 0 18px;
+        }
+
+        .progress-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .progress-step .circle {
+            width: 38px;
+            height: 38px;
+            background: #2d1a33;
+            border: 2px solid #7d5395;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #b69fc9;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 0 rgba(200, 160, 210, 0.5);
+        }
+
+        .progress-step.completed .circle {
+            background: #8a4f9e;
+            border-color: #dbb2ff;
+            color: white;
+            box-shadow: 0 0 15px #bb86fc;
+        }
+
+        .progress-step.active .circle {
+            border-color: #e5b8ff;
+            color: #f0d5ff;
+            font-weight: 700;
+            box-shadow: 0 0 12px #c084fc;
+        }
+
+        .progress-step .label {
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #b8a1c7;
+        }
+
+        .progress-step.completed .label {
+            color: #e3c5f5;
+        }
+
+        .progress-step.active .label {
+            color: #f0d9ff;
+            font-weight: 600;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 18px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(130, 80, 150, 0.5);
+            z-index: 1;
+        }
+
+        .progress-line-fill {
+            height: 2px;
+            background: linear-gradient(90deg, #b47bd9, #e7b9ff);
+            width: 0%;
+            transition: width 0.3s;
+            box-shadow: 0 0 8px #d8adff;
+        }
+
+        .est-delivery {
+            text-align: center;
+            font-size: 14px;
+            color: #c9add9;
+            border-top: 1px dashed rgba(200, 160, 210, 0.3);
+            padding-top: 16px;
+            margin-top: 8px;
+        }
+
+        .product-image {
+            width: 100%;
+            border-radius: 28px;
+            background: rgba(25, 12, 28, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(180, 130, 200, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            margin-bottom: 24px;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 18px #00000060);
+        }
+
+        .order-details {
+            background: rgba(40, 22, 45, 0.5);
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(160, 110, 180, 0.2);
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(200, 160, 210, 0.15);
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 500;
+            color: #eed5fa;
+        }
+
+        .item-price {
+            font-weight: 600;
+            color: #e3c2f5;
+            font-size: 18px;
+        }
+
+        .price-breakdown {
+            padding: 12px 0 0;
+        }
+
+        .subtotal-row, .shipping-row, .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 16px;
+        }
+
+        .total-row {
+            font-weight: 700;
+            font-size: 20px;
+            border-top: 1px solid rgba(200, 160, 210, 0.3);
+            margin-top: 8px;
+            padding-top: 16px;
+            color: #f2daff;
+        }
+
+        .shipping-row {
+            color: #cbb2d9;
+        }
+
+        .address-box {
+            background: rgba(30, 15, 35, 0.6);
+            border: 1px solid rgba(160, 110, 180, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(4px);
+        }
+
+        .address-box p {
+            color: #e2cef0;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .address-box strong {
+            color: #f1d4ff;
+            font-weight: 600;
+        }
+
+        .rep-box {
+            background: rgba(180, 130, 200, 0.1);
+            border: 1px solid #a569bd;
+            border-radius: 40px;
+            padding: 12px 18px;
+            margin: 16px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+        }
+
+        .rep-icon {
+            font-size: 24px;
+        }
+
+        .rep-info {
+            font-size: 15px;
+        }
+
+        .rep-info strong {
+            color: #f0d2ff;
+            font-weight: 600;
+        }
+
+        .rep-info span {
+            color: #dbb2ff;
+        }
+
+        .footer-note {
+            font-size: 12px;
+            color: #9f84b0;
+            text-align: center;
+            margin-top: 24px;
+            border-top: 1px solid rgba(160, 110, 180, 0.2);
+            padding-top: 20px;
+        }
+
+        .accent-gold {
+            color: #dbb66c;
+        }
+    </style>
+    <!-- Import Google Font for luxury feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="card">
+        <!-- Header with Logo Image -->
+        <div class="header">
+            <div class="logo">
+                <img src="IMG-20260218-WA0022.jpg" alt="Superior Supplement Manufacturing">
+            </div>
+            <div class="order-badge"># SSM-4281-06</div>
+        </div>
+
+        <!-- Tracking section -->
+        <div class="tracking-section">
+            <div class="tracking-number">
+                📦 TRACKING · <span>9400 1234 5678 9101 1122</span>
+            </div>
+
+            <!-- Progress Tracker: Confirmed → Shipped → In Transit → Delivered -->
+            <div class="progress-container">
+                <div class="progress-step completed">
+                    <div class="circle">✓</div>
+                    <div class="label">Confirmed</div>
+                </div>
+                <div class="progress-step completed">
+                    <div class="circle">✓</div>
+                    <div class="label">Shipped</div>
+                </div>
+                <div class="progress-step active">
+                    <div class="circle">●</div>
+                    <div class="label">In Transit</div>
+                </div>
+                <div class="progress-step">
+                    <div class="circle">4</div>
+                    <div class="label">Delivered</div>
+                </div>
+                <div class="progress-line">
+                    <div class="progress-line-fill" style="width: 75%;"></div>
+                </div>
+            </div>
+            <div class="est-delivery">
+                Estimated delivery: <span class="accent-gold">February 20, 2026</span> · Priority USPS
+            </div>
+        </div>
+
+        <!-- Product Image -->
+        <div class="product-image">
+            <img src="IMG-20260218-WA0025.jpg" alt="Tonic L-Ergothioneine">
+        </div>
+
+        <!-- Order details -->
+        <div class="order-details">
+            <div class="item-row">
+                <span class="item-name">Tonic L-Ergothioneine (4 bottles)</span>
+                <span class="item-price">$80.00</span>
+            </div>
+            <div class="price-breakdown">
+                <div class="subtotal-row">
+                    <span>Subtotal</span>
+                    <span>$80.00</span>
+                </div>
+                <div class="shipping-row">
+                    <span>Shipping (USPS Priority)</span>
+                    <span>$26.00</span>
+                </div>
+                <div class="total-row">
+                    <span>Total</span>
+                    <span>$106.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shipping address (your details) -->
+        <div class="address-box">
+            <p><strong>Shipping to:</strong><br>
+            Winns Scofield<br>
+            27 West Coach Road<br>
+            West Kensington, London W14 8AB<br>
+            United Kingdom</p>
+        </div>
+
+        <!-- Dedicated representative section -->
+        <div class="rep-box">
+            <div class="rep-icon">✨</div>
+            <div class="rep-info">
+                <strong>Your personal concierge:</strong> <span>Stephy Maris</span>
+            </div>
+        </div>
+
+        <!-- Extra details -->
+        <div style="display: flex; justify-content: space-between; font-size: 13px; color: #b197c2; margin-bottom: 8px;">
+            <span>Order date: February 18, 2026</span>
+            <span>SSM | Fountain Valley, CA</span>
+        </div>
+
+        <div class="footer-note">
+            This is a simulated order summary for demonstration purposes.<br>
+            © 2026 Superior Supplement Manufacturing – All rights reserved.
+        </div>
+    </div>
+</body>
+</html>
